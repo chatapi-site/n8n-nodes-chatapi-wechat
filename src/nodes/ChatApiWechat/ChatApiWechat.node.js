@@ -584,17 +584,27 @@ class ChatApiWechat {
           }
         } else if (resource === 'contact') {
           const accountId = this.getNodeParameter('accountId', i);
-          const q = this.getNodeParameter('query', i, '');
+          const q = String(this.getNodeParameter('query', i, '') || '').trim();
           const refresh = this.getNodeParameter('refresh', i, false);
           const limit = this.getNodeParameter('limit', i, 50);
           const res = await apiRequest('GET', `/v1/accounts/${enc(accountId)}/contacts`, {
             qs: { q, refresh: refresh ? '1' : undefined },
           });
-          if (Array.isArray(res?.items) && res.items.length > limit) {
-            response = { ...res, total: res.items.length, truncated: true, items: res.items.slice(0, limit) };
-          } else {
-            response = res;
+          let list = Array.isArray(res?.items) ? res.items : [];
+          if (q) {
+            const needle = q.toLowerCase();
+            list = list.filter((c) =>
+              [c?.display_name, c?.nickname, c?.remark, c?.alias, c?.wxid, c?.contact_id, c?.id]
+                .some((v) => typeof v === 'string' && v.toLowerCase().includes(needle)),
+            );
           }
+          response = {
+            ...res,
+            count: list.length,
+            total: list.length,
+            truncated: list.length > limit,
+            items: list.slice(0, limit),
+          };
         } else if (resource === 'conversation') {
           const accountId = this.getNodeParameter('accountId', i);
           if (operation === 'list') {
@@ -628,12 +638,18 @@ class ChatApiWechat {
           const accountId = this.getNodeParameter('accountId', i);
           if (operation === 'list') {
             const cid = this.getNodeParameter('conversationIdOptional', i, '');
-            const direction = this.getNodeParameter('direction', i, '');
+            const direction = String(this.getNodeParameter('direction', i, '') || '').trim();
             const before = this.getNodeParameter('before', i, '');
             const limit = this.getNodeParameter('limit', i, 50);
-            response = await apiRequest('GET', `/v1/accounts/${enc(accountId)}/messages`, {
+            const res = await apiRequest('GET', `/v1/accounts/${enc(accountId)}/messages`, {
               qs: { conversation_id: cid, direction, before, limit },
             });
+            if (direction && Array.isArray(res?.items)) {
+              const filtered = res.items.filter((m) => m?.direction === direction);
+              response = { ...res, items: filtered };
+            } else {
+              response = res;
+            }
           } else if (operation === 'sendText') {
             const cid = this.getNodeParameter('conversationId', i);
             const text = this.getNodeParameter('text', i);

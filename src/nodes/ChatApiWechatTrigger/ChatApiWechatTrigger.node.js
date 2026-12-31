@@ -147,7 +147,8 @@ class ChatApiWechatTrigger {
               headers: { Authorization: `Bearer ${creds.apiKey}`, Accept: 'application/json' },
               json: true,
             });
-            return Boolean(existing && existing.url === webhookUrl && existing.enabled);
+            const hook = existing?.webhook || existing;
+            return Boolean(hook && hook.url === webhookUrl && hook.enabled);
           } catch {
             return false;
           }

@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-chatapi-wechat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n community nodes for Personal WeChat via ChatAPI — receive real-time webhooks, send text/images/files, manage supplier & group chats without WeCom or a Chinese business license",
   "keywords": [
     "n8n-community-node-package",
