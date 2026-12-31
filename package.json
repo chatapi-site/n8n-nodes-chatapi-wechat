@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-chatapi-wechat",
+  "version": "1.0.0",
+  "description": "n8n community nodes for Personal WeChat via ChatAPI — receive real-time webhooks, send text/images/files, manage supplier & group chats without WeCom or a Chinese business license",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "n8n-nodes",
+    "wechat",
+    "weixin",
+    "personal-wechat",
+    "chatapi",
+    "china-sourcing",
+    "webhook",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "homepage": "https://chatapi.site",
+  "author": {
+    "name": "ChatAPI",
+    "email": "oss@chatapi.site",
+    "url": "https://chatapi.site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chatapi-site/n8n-nodes-chatapi-wechat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chatapi-site/n8n-nodes-chatapi-wechat/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ChatApiWechatApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ChatApiWechat/ChatApiWechat.node.js",
+      "dist/nodes/ChatApiWechatTrigger/ChatApiWechatTrigger.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node test/smoke.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

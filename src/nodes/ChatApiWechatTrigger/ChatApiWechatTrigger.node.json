@@ -1,0 +1,15 @@
+{
+  "node": "n8n-nodes-chatapi-wechat.chatApiWechatTrigger",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Communication", "Sales", "Productivity"],
+  "resources": {
+    "credentialDocumentation": [
+      { "url": "https://chatapi.site/docs" }
+    ],
+    "primaryDocumentation": [
+      { "url": "https://github.com/chatapi-site/n8n-nodes-chatapi-wechat" }
+    ]
+  },
+  "alias": ["WeChat Trigger", "Weixin Webhook", "Personal WeChat", "ChatAPI"]
+}
